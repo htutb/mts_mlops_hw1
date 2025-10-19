@@ -2,6 +2,7 @@
 import pandas as pd
 import numpy as np
 import logging
+import glob
 
 # Import extra modules
 from geopy.distance import great_circle
@@ -59,7 +60,11 @@ def load_train_data():
     n_cats = 50
 
     # Import Train dataset
-    train = pd.read_csv('./train_data/train.csv').drop(columns=['name_1', 'name_2', 'street', 'post_code'])
+    train_files = glob.glob('./train_data/*.csv')
+    if not train_files:
+        raise FileNotFoundError("Нет CSV-файлов в папке ./train_data")
+
+    train = pd.read_csv(train_files[0]).drop(columns=['name_1', 'name_2', 'street', 'post_code'])
     logger.info('Raw train data imported. Shape: %s', train.shape)
 
     # Add some simple time features
